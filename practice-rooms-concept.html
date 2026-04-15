@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Practice Rooms — Therapy & Consultation Space</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sage:     #7A9E7E;
+    --sage-lt:  #A8C4AB;
+    --sage-bg:  #EEF4EE;
+    --cream:    #FAF7F2;
+    --warm:     #F2EDE4;
+    --stone:    #C9BFB0;
+    --dark:     #2C2C2A;
+    --mid:      #5A5A54;
+    --light:    #9A9A90;
+    --white:    #FFFFFF;
+    --terr:     #B5896A;
+  }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,191,176,0.3);
+    padding: 0 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 72px;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 500; letter-spacing: 0.5px;
+    color: var(--dark);
+  }
+  .nav-logo span { color: var(--sage); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-size: 13px; font-weight: 400; color: var(--mid);
+    text-decoration: none; letter-spacing: 0.3px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--dark); }
+  .nav-cta {
+    background: var(--sage); color: var(--white) !important;
+    padding: 10px 24px; border-radius: 100px;
+    font-size: 13px !important; font-weight: 500 !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: #6A8E6E !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 72px;
+  }
+  .hero-left {
+    padding: 80px 64px 80px 80px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 500; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--sage);
+    margin-bottom: 32px;
+  }
+  .hero-tag::before {
+    content: ''; width: 24px; height: 1px; background: var(--sage);
+  }
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(42px, 4.5vw, 68px);
+    font-weight: 400; line-height: 1.05;
+    letter-spacing: -0.5px;
+    color: var(--dark);
+    margin-bottom: 24px;
+  }
+  h1 em { font-style: italic; color: var(--sage); }
+  .hero-sub {
+    font-size: 16px; color: var(--mid); line-height: 1.75;
+    max-width: 420px; margin-bottom: 48px; font-weight: 300;
+  }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 56px; }
+  .btn-primary {
+    background: var(--dark); color: var(--white);
+    padding: 16px 32px; border-radius: 100px;
+    font-size: 14px; font-weight: 500; text-decoration: none;
+    transition: all 0.25s; letter-spacing: 0.2px;
+  }
+  .btn-primary:hover { background: var(--sage); transform: translateY(-1px); }
+  .btn-secondary {
+    background: transparent;
+    border: 1px solid var(--stone);
+    color: var(--dark);
+    padding: 16px 32px; border-radius: 100px;
+    font-size: 14px; font-weight: 400; text-decoration: none;
+    transition: all 0.25s;
+  }
+  .btn-secondary:hover { border-color: var(--sage); color: var(--sage); }
+
+  .avail-widget {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--sage-bg); border: 1px solid rgba(122,158,126,0.25);
+    border-radius: 12px; padding: 14px 20px;
+    max-width: 380px;
+  }
+  .avail-dot {
+    width: 8px; height: 8px; background: #5DB05D;
+    border-radius: 50%; flex-shrink: 0;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(93,176,93,0.4); }
+    50% { opacity: 0.8; transform: scale(0.9); box-shadow: 0 0 0 6px rgba(93,176,93,0); }
+  }
+  .avail-text { font-size: 13px; color: var(--dark); line-height: 1.4; }
+  .avail-text strong { display: block; font-weight: 500; font-size: 12px; color: var(--sage); letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 2px; }
+
+  .hero-right {
+    position: relative; overflow: hidden;
+    background: var(--warm);
+  }
+  .hero-img-grid {
+    position: absolute; inset: 0;
+    display: grid; grid-template-rows: 60% 40%;
+  }
+  .img-top {
+    background: linear-gradient(135deg, #D4C9B8 0%, #C4B9A8 100%);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .img-bottom {
+    display: grid; grid-template-columns: 1fr 1fr;
+  }
+  .img-b1 {
+    background: linear-gradient(135deg, #B8C9B8 0%, #A8B9A8 100%);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .img-b2 {
+    background: linear-gradient(135deg, #C9D4C4 0%, #B9C4B4 100%);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .room-label {
+    position: absolute; bottom: 16px; left: 16px;
+    background: rgba(250,247,242,0.9); backdrop-filter: blur(8px);
+    border-radius: 8px; padding: 8px 14px;
+    font-size: 11px; font-weight: 500; color: var(--dark);
+    letter-spacing: 0.5px;
+  }
+  .room-label span { color: var(--sage); }
+  .room-icon {
+    font-size: 48px; opacity: 0.35;
+  }
+  .price-badge {
+    position: absolute; top: 16px; right: 16px;
+    background: var(--white); border-radius: 10px;
+    padding: 10px 14px; text-align: center;
+    box-shadow: 0 4px 20px rgba(44,44,42,0.1);
+  }
+  .price-badge .from { font-size: 10px; color: var(--light); letter-spacing: 0.5px; text-transform: uppercase; }
+  .price-badge .amount { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 500; color: var(--dark); line-height: 1; }
+  .price-badge .per { font-size: 10px; color: var(--light); }
+
+  /* ROOM TYPES */
+  .room-types {
+    padding: 120px 80px;
+    background: var(--white);
+  }
+  .section-tag {
+    font-size: 11px; font-weight: 500; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--sage);
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 20px;
+  }
+  .section-tag::after { content: ''; flex: 1; max-width: 40px; height: 1px; background: var(--stone); }
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 3.5vw, 52px);
+    font-weight: 400; line-height: 1.1;
+    color: var(--dark); margin-bottom: 16px;
+  }
+  .section-sub { font-size: 15px; color: var(--mid); max-width: 500px; margin-bottom: 64px; font-weight: 300; line-height: 1.7; }
+
+  .cards-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+  }
+  .room-card {
+    border: 1px solid rgba(201,191,176,0.4);
+    border-radius: 20px; overflow: hidden;
+    transition: all 0.3s; cursor: pointer;
+  }
+  .room-card:hover { box-shadow: 0 12px 48px rgba(44,44,42,0.1); transform: translateY(-4px); }
+  .card-img {
+    height: 220px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 64px; position: relative;
+  }
+  .treatment-bg { background: linear-gradient(135deg, #D4C4B4 0%, #C4B4A4 100%); }
+  .consult-bg { background: linear-gradient(135deg, #B8C9B8 0%, #A8BAA8 100%); }
+  .card-badge {
+    position: absolute; top: 16px; left: 16px;
+    background: rgba(250,247,242,0.9); backdrop-filter: blur(8px);
+    border-radius: 100px; padding: 5px 14px;
+    font-size: 11px; font-weight: 500; color: var(--dark); letter-spacing: 0.3px;
+  }
+  .card-body { padding: 28px 28px 32px; }
+  .card-title { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; margin-bottom: 10px; color: var(--dark); }
+  .card-desc { font-size: 13.5px; color: var(--mid); line-height: 1.6; margin-bottom: 20px; font-weight: 300; }
+  .card-amenities { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px; }
+  .amenity { background: var(--sage-bg); color: var(--sage); font-size: 11px; font-weight: 500; padding: 4px 12px; border-radius: 100px; }
+  .card-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 20px; border-top: 1px solid rgba(201,191,176,0.3); }
+  .card-price { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 400; color: var(--dark); }
+  .card-price span { font-size: 13px; color: var(--light); font-family: 'DM Sans', sans-serif; font-weight: 300; }
+  .card-btn {
+    background: var(--dark); color: var(--white);
+    padding: 10px 22px; border-radius: 100px;
+    font-size: 13px; font-weight: 500; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .card-btn:hover { background: var(--sage); }
+
+  /* HOW IT WORKS */
+  .how {
+    padding: 120px 80px;
+    background: var(--warm);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .steps { margin-top: 48px; }
+  .step { display: flex; gap: 24px; margin-bottom: 36px; }
+  .step-num {
+    width: 48px; height: 48px; min-width: 48px;
+    background: var(--white); border: 1px solid rgba(201,191,176,0.5);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 500; color: var(--sage);
+  }
+  .step-t { font-size: 16px; font-weight: 500; margin-bottom: 4px; color: var(--dark); }
+  .step-d { font-size: 13.5px; color: var(--mid); line-height: 1.6; font-weight: 300; }
+
+  .how-right { position: relative; }
+  .stat-card {
+    background: var(--white); border-radius: 16px;
+    padding: 24px 28px; margin-bottom: 16px;
+    border: 1px solid rgba(201,191,176,0.3);
+    box-shadow: 0 4px 24px rgba(44,44,42,0.06);
+    display: flex; align-items: center; gap: 20px;
+  }
+  .stat-ico { font-size: 28px; }
+  .stat-n { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 400; color: var(--dark); line-height: 1; }
+  .stat-l { font-size: 12px; color: var(--mid); font-weight: 400; margin-top: 2px; }
+
+  /* PRICING */
+  .pricing {
+    padding: 120px 80px;
+    background: var(--white);
+    text-align: center;
+  }
+  .pricing .section-tag { justify-content: center; }
+  .pricing .section-tag::after { display: none; }
+  .pricing .section-tag::before { content: ''; width: 40px; height: 1px; background: var(--stone); }
+  .pricing h2, .pricing .section-sub { text-align: center; margin-left: auto; margin-right: auto; }
+
+  .pricing-table {
+    max-width: 720px; margin: 0 auto;
+    border: 1px solid rgba(201,191,176,0.4); border-radius: 20px;
+    overflow: hidden; margin-top: 48px;
+  }
+  .pt-head {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    background: var(--dark); padding: 18px 32px;
+    font-size: 11px; font-weight: 500; letter-spacing: 1px;
+    text-transform: uppercase; color: rgba(255,255,255,0.6);
+  }
+  .pt-row {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    padding: 22px 32px; border-bottom: 1px solid rgba(201,191,176,0.3);
+    align-items: center; transition: background 0.2s;
+  }
+  .pt-row:last-child { border-bottom: none; }
+  .pt-row:hover { background: var(--sage-bg); }
+  .pt-name { font-size: 15px; font-weight: 500; color: var(--dark); }
+  .pt-price { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400; color: var(--dark); text-align: center; }
+
+  /* WHO USES */
+  .who {
+    padding: 120px 80px;
+    background: var(--dark);
+  }
+  .who .section-tag { color: var(--sage-lt); }
+  .who .section-tag::after { background: var(--sage); opacity: 0.4; }
+  .who h2 { color: var(--white); }
+  .who .section-sub { color: rgba(255,255,255,0.6); }
+  .practitioner-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+    margin-top: 48px;
+  }
+  .pract-tag {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px; padding: 18px 20px;
+    text-align: center; transition: all 0.2s;
+  }
+  .pract-tag:hover { background: rgba(122,158,126,0.15); border-color: var(--sage); }
+  .pract-ico { font-size: 24px; margin-bottom: 8px; }
+  .pract-name { font-size: 13px; color: rgba(255,255,255,0.75); font-weight: 400; }
+
+  /* CTA */
+  .cta-section {
+    padding: 100px 80px;
+    background: var(--sage-bg);
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: ''; position: absolute;
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(122,158,126,0.15) 0%, transparent 70%);
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+  }
+  .cta-section h2 { font-size: clamp(32px, 3.5vw, 52px); margin-bottom: 16px; position: relative; }
+  .cta-section p { color: var(--mid); font-size: 15px; font-weight: 300; max-width: 480px; margin: 0 auto 40px; line-height: 1.7; position: relative; }
+  .cta-btns { display: flex; gap: 16px; justify-content: center; position: relative; }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark); padding: 48px 80px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .ft-logo { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--white); }
+  .ft-logo span { color: var(--sage); }
+  .ft-copy { font-size: 12px; color: rgba(255,255,255,0.35); }
+  .ft-links { display: flex; gap: 24px; }
+  .ft-links a { font-size: 12px; color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.2s; }
+  .ft-links a:hover { color: var(--sage-lt); }
+
+  /* ANIMATIONS */
+  .fade-up {
+    opacity: 0; transform: translateY(24px);
+    animation: fadeUp 0.7s ease forwards;
+  }
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+  .delay-1 { animation-delay: 0.15s; }
+  .delay-2 { animation-delay: 0.3s; }
+  .delay-3 { animation-delay: 0.45s; }
+  .delay-4 { animation-delay: 0.6s; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { height: 360px; }
+    .hero-left { padding: 60px 32px; }
+    .room-types, .how, .pricing, .who, .cta-section, footer { padding: 80px 32px; }
+    .how { grid-template-columns: 1fr; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .practitioner-grid { grid-template-columns: repeat(2, 1fr); }
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Practice<span>Rooms</span></div>
+  <ul class="nav-links">
+    <li><a href="#rooms">Rooms</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#practitioners">Practitioners</a></li>
+    <li><a href="#book" class="nav-cta">Book a Room</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag fade-up">Professional Wellness Spaces</div>
+    <h1 class="fade-up delay-1">Rooms built for<br><em>healing work.</em></h1>
+    <p class="hero-sub fade-up delay-2">Professional treatment and consultation rooms, available by the hour or day. Smart lock access. Fully equipped. Ready when you are.</p>
+    <div class="hero-btns fade-up delay-3">
+      <a href="#rooms" class="btn-primary">Book a Treatment Room</a>
+      <a href="#rooms" class="btn-secondary">Consultation Rooms →</a>
+    </div>
+    <div class="avail-widget fade-up delay-4">
+      <div class="avail-dot"></div>
+      <div class="avail-text">
+        <strong>Next Available Today</strong>
+        Treatment Room — 2:00 PM to 5:00 PM available now
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-img-grid">
+      <div class="img-top">
+        <div class="room-icon">🛏️</div>
+        <div class="room-label">Treatment Room A &nbsp;·&nbsp; <span>Available Now</span></div>
+        <div class="price-badge">
+          <div class="from">FROM</div>
+          <div class="amount">€15</div>
+          <div class="per">/hour</div>
+        </div>
+      </div>
+      <div class="img-bottom">
+        <div class="img-b1">
+          <div class="room-icon" style="font-size:36px;">🪑</div>
+          <div class="room-label" style="font-size:10px;">Consultation Suite</div>
+        </div>
+        <div class="img-b2">
+          <div class="room-icon" style="font-size:36px;">🌿</div>
+          <div class="room-label" style="font-size:10px;">Wellness Room</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROOM TYPES -->
+<section class="room-types" id="rooms">
+  <div class="section-tag">Our Spaces</div>
+  <h2>Two types of space.<br>One seamless booking.</h2>
+  <p class="section-sub">Choose the environment that fits your practice. Every room is professionally maintained, fully equipped, and ready the moment you arrive.</p>
+
+  <div class="cards-grid">
+    <div class="room-card">
+      <div class="card-img treatment-bg">
+        <div style="font-size:64px;">🛏️</div>
+        <div class="card-badge">Treatment Room</div>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Treatment Room</div>
+        <div class="card-desc">Designed for massage therapists, beauty practitioners, acupuncturists, physiotherapists, and reiki practitioners. Everything you need is already here.</div>
+        <div class="card-amenities">
+          <span class="amenity">Heated massage table</span>
+          <span class="amenity">Soft lighting</span>
+          <span class="amenity">Towels included</span>
+          <span class="amenity">Shower access</span>
+          <span class="amenity">Air conditioning</span>
+          <span class="amenity">Filtered water</span>
+        </div>
+        <div class="card-footer">
+          <div class="card-price">€15 <span>/ hour</span></div>
+          <a href="#book" class="card-btn">Book Now</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="room-card">
+      <div class="card-img consult-bg">
+        <div style="font-size:64px;">💼</div>
+        <div class="card-badge">Consultation Room</div>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Consultation Room</div>
+        <div class="card-desc">Perfect for coaches, therapists, private meetings, and small groups up to 8 people. Professional, quiet, and fully connected.</div>
+        <div class="card-amenities">
+          <span class="amenity">Meeting table — 8 seats</span>
+          <span class="amenity">Whiteboard</span>
+          <span class="amenity">Fibre WiFi</span>
+          <span class="amenity">Tea & coffee</span>
+          <span class="amenity">Air conditioning</span>
+          <span class="amenity">All cables & adapters</span>
+        </div>
+        <div class="card-footer">
+          <div class="card-price">€20 <span>/ hour</span></div>
+          <a href="#book" class="card-btn">Book Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div>
+    <div class="section-tag">Simple Process</div>
+    <h2>Three steps to your session.</h2>
+    <p class="section-sub" style="margin-bottom:0;">No receptionists. No waiting. Smart lock access means your room is ready the moment you arrive.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <div class="step-t">Choose your room</div>
+          <div class="step-d">Browse treatment or consultation rooms. Check real-time availability and select the space that fits your practice.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <div class="step-t">Select your date and time</div>
+          <div class="step-d">Book by the hour, half day, or full day. Instant confirmation and secure payment — no back-and-forth required.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <div class="step-t">Arrive and start your session</div>
+          <div class="step-d">Your access code arrives before your booking. Walk in, set up, and focus on your client. Everything else is taken care of.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="how-right">
+    <div class="stat-card">
+      <div class="stat-ico">⏱️</div>
+      <div>
+        <div class="stat-n">Instant</div>
+        <div class="stat-l">Real-time availability — always up to date</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-ico">📱</div>
+      <div>
+        <div class="stat-n">Smart Access</div>
+        <div class="stat-l">Lock opens from your phone — no key collection</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-ico">🔒</div>
+      <div>
+        <div class="stat-n">Secure</div>
+        <div class="stat-l">Private bookings — your client's confidentiality protected</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-ico">🌿</div>
+      <div>
+        <div class="stat-n">Fully Equipped</div>
+        <div class="stat-l">Everything included — no setup, no packing</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="section-tag">Transparent Pricing</div>
+  <h2>Clear rates. No surprises.</h2>
+  <p class="section-sub">All prices include full access to room amenities. Membership packages available for regular practitioners.</p>
+
+  <div class="pricing-table">
+    <div class="pt-head">
+      <div>Room Type</div>
+      <div style="text-align:center;">Hourly</div>
+      <div style="text-align:center;">Half Day</div>
+      <div style="text-align:center;">Full Day</div>
+    </div>
+    <div class="pt-row">
+      <div class="pt-name">Treatment Room</div>
+      <div class="pt-price">€15</div>
+      <div class="pt-price">€48</div>
+      <div class="pt-price">€85</div>
+    </div>
+    <div class="pt-row">
+      <div class="pt-name">Consultation Room</div>
+      <div class="pt-price">€20</div>
+      <div class="pt-price">€48</div>
+      <div class="pt-price">€100</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO USES -->
+<section class="who" id="practitioners">
+  <div class="section-tag">Who Practises Here</div>
+  <h2 style="color:var(--white)">Built for every<br>type of practitioner.</h2>
+  <p class="section-sub">Our spaces have been designed to support the full range of wellness and professional services work.</p>
+
+  <div class="practitioner-grid">
+    <div class="pract-tag"><div class="pract-ico">💆</div><div class="pract-name">Massage Therapists</div></div>
+    <div class="pract-tag"><div class="pract-ico">✨</div><div class="pract-name">Beauty Practitioners</div></div>
+    <div class="pract-tag"><div class="pract-ico">🧘</div><div class="pract-name">Acupuncturists</div></div>
+    <div class="pract-tag"><div class="pract-ico">🌸</div><div class="pract-name">Reiki Practitioners</div></div>
+    <div class="pract-tag"><div class="pract-ico">🧠</div><div class="pract-name">Psychologists</div></div>
+    <div class="pract-tag"><div class="pract-ico">💬</div><div class="pract-name">Coaches & Consultants</div></div>
+    <div class="pract-tag"><div class="pract-ico">🤝</div><div class="pract-name">Private Meetings</div></div>
+    <div class="pract-tag"><div class="pract-ico">🌿</div><div class="pract-name">Wellness Practitioners</div></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="book">
+  <div class="section-tag" style="justify-content:center;margin-bottom:20px;">
+    <span style="width:40px;height:1px;background:var(--stone);display:inline-block;"></span>
+    &nbsp;Ready to Book&nbsp;
+    <span style="width:40px;height:1px;background:var(--stone);display:inline-block;"></span>
+  </div>
+  <h2>Your room is ready<br>when you are.</h2>
+  <p>Check real-time availability and secure your space in under two minutes. No admin. No waiting.</p>
+  <div class="cta-btns">
+    <a href="#rooms" class="btn-primary">Book a Treatment Room</a>
+    <a href="#rooms" class="btn-secondary">Book a Consultation Room</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-logo">Practice<span>Rooms</span></div>
+  <div class="ft-links">
+    <a href="#">Rooms</a>
+    <a href="#">Pricing</a>
+    <a href="#">About</a>
+    <a href="#">FAQs</a>
+    <a href="#">Contact</a>
+  </div>
+  <div class="ft-copy">© 2026 Practice Rooms. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
